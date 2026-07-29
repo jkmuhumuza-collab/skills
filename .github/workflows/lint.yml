@@ -20,7 +20,9 @@ jobs:
         run: python -m pip install --requirement requirements-dev.txt
 
       - name: Lint (ruff) - fix
-        run: python -m ruff check . --fix
+        # Fail (not silently rewrite the checkout) if the branch still carries
+        # auto-fixable violations, so CI gates on the committed source.
+        run: python -m ruff check . --fix --exit-non-zero-on-fix
 
       - name: Lint (ruff) - check
         run: python -m ruff check .
