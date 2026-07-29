@@ -4,9 +4,9 @@ Helper script to generate sample BoQ output for evaluation and testing.
 This demonstrates the expected format and structure for BoQ generation.
 """
 
-import json
 import csv
 from datetime import datetime
+
 
 def generate_sample_boq_csv(output_path):
     """Generate a sample BoQ in CSV format."""

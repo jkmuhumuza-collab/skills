@@ -1,0 +1,19 @@
+[tool.ruff]
+# This repo is a fork of anthropics/skills: most Python under skills/ is
+# vendored upstream (and some is source-available, not open source). Lint only
+# the first-party CCELAM additions and leave upstream skills untouched.
+line-length = 100
+target-version = "py311"
+include = [
+    "skills/bill-of-quantities/**/*.py",
+    "skills/construction-project-management/**/*.py",
+]
+
+[tool.ruff.lint]
+# E/F: pycodestyle + pyflakes, I: import sorting, UP: pyupgrade, B: flake8-bugbear.
+select = ["E", "F", "I", "UP", "B"]
+# Legacy formatting the linter should not reflow:
+#   E501 line length, E701/E702 compound statements, E741 single-letter names.
+# UP038: isinstance(x, (int, float)) is intentionally kept — the X | Y form is
+#   slower and was later removed from ruff for that reason.
+ignore = ["E501", "E701", "E702", "E741", "UP038"]
