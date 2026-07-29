@@ -4,8 +4,6 @@ Helper script to generate sample project management outputs.
 Demonstrates expected format and structure for PM planning documents.
 """
 
-import json
-from datetime import datetime, timedelta
 
 def generate_sample_schedule_csv(output_path):
     """Generate a sample project schedule in CSV format."""
